@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NailKhata</string>
+    <string name="title_activity_main">NailKhata</string>
+    <string name="package_name">com.nailkhata.app</string>
+    <string name="custom_url_scheme">com.nailkhata.app</string>
+</resources>

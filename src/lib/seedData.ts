@@ -24,6 +24,21 @@ export interface FactorySnapshot {
   clientPayments: ClientPayment[];
 }
 
+export function createEmptySnapshot(): FactorySnapshot {
+  return {
+    parties: [],
+    entries: [],
+    assets: [],
+    maintenanceLogs: [],
+    materialInwards: [],
+    expenses: [],
+    incomes: [],
+    clients: [],
+    clientDispatches: [],
+    clientPayments: [],
+  };
+}
+
 function daysAgo(days: number): string {
   const d = new Date();
   d.setDate(d.getDate() - days);

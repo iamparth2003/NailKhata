@@ -24,10 +24,10 @@ import {
   resolveExpensePaidAmount,
   roundCurrency,
 } from './ledger';
-import { createDemoSeedData, type FactorySnapshot } from './seedData';
+import { createEmptySnapshot, type FactorySnapshot } from './seedData';
 import { supabase } from './supabase';
 
-const DEMO_STORAGE_KEY = 'nailkhata_demo_snapshot_v1';
+const DEMO_STORAGE_KEY = 'nailkhata_factory_snapshot_v2';
 
 export interface NewPartyInput {
   name: string;
@@ -145,26 +145,26 @@ function readDemoSnapshot(): FactorySnapshot {
   if (raw) {
     try {
       const parsed = JSON.parse(raw) as Partial<FactorySnapshot>;
-      const seed = createDemoSeedData();
+      const empty = createEmptySnapshot();
       return {
-        parties: parsed.parties ?? seed.parties,
-        entries: parsed.entries ?? seed.entries,
-        assets: parsed.assets ?? seed.assets,
-        maintenanceLogs: parsed.maintenanceLogs ?? seed.maintenanceLogs,
-        materialInwards: parsed.materialInwards ?? seed.materialInwards,
-        expenses: parsed.expenses ?? seed.expenses,
-        incomes: parsed.incomes ?? seed.incomes,
-        clients: parsed.clients ?? seed.clients,
-        clientDispatches: parsed.clientDispatches ?? seed.clientDispatches,
-        clientPayments: parsed.clientPayments ?? seed.clientPayments,
+        parties: parsed.parties ?? empty.parties,
+        entries: parsed.entries ?? empty.entries,
+        assets: parsed.assets ?? empty.assets,
+        maintenanceLogs: parsed.maintenanceLogs ?? empty.maintenanceLogs,
+        materialInwards: parsed.materialInwards ?? empty.materialInwards,
+        expenses: parsed.expenses ?? empty.expenses,
+        incomes: parsed.incomes ?? empty.incomes,
+        clients: parsed.clients ?? empty.clients,
+        clientDispatches: parsed.clientDispatches ?? empty.clientDispatches,
+        clientPayments: parsed.clientPayments ?? empty.clientPayments,
       };
     } catch {
-      // Fallback to fresh seed data if storage was corrupted
+      // Fallback to clean empty state if storage was corrupted
     }
   }
-  const seed = createDemoSeedData();
-  localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(seed));
-  return seed;
+  const empty = createEmptySnapshot();
+  localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(empty));
+  return empty;
 }
 
 function writeDemoSnapshot(snapshot: FactorySnapshot): void {
@@ -680,9 +680,9 @@ export async function deleteMaintenanceLog(
 }
 
 export function resetDemoSnapshot(): FactorySnapshot {
-  const seed = createDemoSeedData();
-  writeDemoSnapshot(seed);
-  return seed;
+  const empty = createEmptySnapshot();
+  writeDemoSnapshot(empty);
+  return empty;
 }
 
 export async function createMaterialInward(

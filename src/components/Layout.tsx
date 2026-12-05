@@ -174,13 +174,13 @@ export function Layout({
       {/* Main Content Area */}
       <div className="flex-1 md:pl-64 flex flex-col min-h-screen">
         {/* Top Bar */}
-        <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-2">
+        <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 md:hidden min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center shrink-0">
-              <Hammer className="w-4 h-4" />
+            <div className="w-7 h-7 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center shrink-0">
+              <Hammer className="w-3.5 h-3.5" />
             </div>
             <div className="min-w-0">
-              <div className="font-bold text-sm text-slate-900 leading-tight truncate">
+              <div className="font-bold text-xs sm:text-sm text-slate-900 leading-tight truncate">
                 {t('appName')}
               </div>
               <div className="text-[10px] font-medium text-slate-500 truncate">
@@ -195,16 +195,16 @@ export function Layout({
             </h2>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             {/* Compact Language Switcher in Top Bar */}
-            <div className="flex rounded-xl bg-slate-100 p-0.5 border border-slate-200">
+            <div className="flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
               {LANGUAGE_OPTIONS.map((opt) => (
                 <button
                   key={opt.code}
                   type="button"
                   onClick={() => setLang(opt.code)}
                   title={opt.label}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-bold transition ${
+                  className={`px-1.5 sm:px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold transition ${
                     lang === opt.code
                       ? 'bg-slate-900 text-amber-400'
                       : 'text-slate-600 hover:text-slate-900'
@@ -218,9 +218,9 @@ export function Layout({
             <button
               type="button"
               onClick={onQuickAddEntry}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition"
             >
-              <Plus className="w-4 h-4 text-amber-400" />
+              <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" />
               <span className="hidden sm:inline">{t('addEntry')}</span>
             </button>
 
@@ -228,33 +228,33 @@ export function Layout({
               type="button"
               onClick={() => onChangeTab('setup')}
               title={t('navSetup')}
-              className={`md:hidden p-2 rounded-xl border ${
+              className={`md:hidden p-1.5 rounded-lg border ${
                 activeTab === 'setup'
                   ? 'border-amber-500 bg-amber-50 text-amber-700'
                   : 'border-slate-200 text-slate-600 hover:bg-slate-100'
               }`}
             >
-              <Settings2 className="w-4 h-4" />
+              <Settings2 className="w-3.5 h-3.5" />
             </button>
 
             <button
               type="button"
               onClick={onSignOut}
               title={isDemoMode ? t('exitDemo') : t('signOut')}
-              className="md:hidden p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100"
+              className="md:hidden p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-3.5 h-3.5" />
             </button>
           </div>
         </header>
 
-        <main className="flex-1 p-4 md:p-6 pb-24 md:pb-8 max-w-6xl w-full mx-auto">
+        <main className="flex-1 p-3 sm:p-4 md:p-6 pb-20 md:pb-8 max-w-6xl w-full mx-auto">
           {children}
         </main>
       </div>
 
       {/* Mobile Bottom App Navigation */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-1 py-1.5 flex items-center justify-between gap-0.5 overflow-x-auto shadow-lg">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-1 pt-1 pb-[max(0.375rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-0.5 overflow-x-auto shadow-lg">
         {mobileNavItems.map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;
@@ -263,12 +263,12 @@ export function Layout({
               key={item.id}
               type="button"
               onClick={() => onChangeTab(item.id)}
-              className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl min-w-[50px] shrink-0 transition ${
+              className={`flex flex-col items-center justify-center py-1 px-1.5 rounded-lg min-w-[46px] shrink-0 transition ${
                 active ? 'text-slate-950 bg-amber-100' : 'text-slate-500'
               }`}
             >
               <Icon className={`w-4 h-4 ${active ? 'text-amber-600' : ''}`} />
-              <span className="text-[10px] font-semibold mt-0.5">
+              <span className="text-[10px] font-semibold mt-0.5 leading-none">
                 {t(item.shortKey)}
               </span>
             </button>

@@ -65,51 +65,51 @@ export function DashboardView({
     .slice(0, 4);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Primary Financial KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="rounded-2xl bg-emerald-600 text-white p-4 shadow-sm">
-          <div className="flex items-center justify-between text-emerald-100 text-xs font-semibold">
-            <span>{t('moneyToReceive')}</span>
-            <ArrowDownLeft className="w-4 h-4" />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+        <div className="rounded-2xl bg-emerald-600 text-white p-3 sm:p-4 shadow-sm">
+          <div className="flex items-center justify-between text-emerald-100 text-[10px] sm:text-xs font-semibold gap-1">
+            <span className="truncate">{t('moneyToReceive')}</span>
+            <ArrowDownLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
           </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight">
+          <div className="mt-1.5 text-lg sm:text-2xl font-bold tracking-tight">
             {formatINR(summary.totalToReceive)}
           </div>
-          <div className="mt-1 text-xs text-emerald-100">
+          <div className="mt-0.5 text-[11px] sm:text-xs text-emerald-100">
             {t('fromPeople')} {summary.receivablePartiesCount}{' '}
             {summary.receivablePartiesCount === 1 ? t('person') : t('people')}
           </div>
         </div>
 
-        <div className="rounded-2xl bg-rose-600 text-white p-4 shadow-sm">
-          <div className="flex items-center justify-between text-rose-100 text-xs font-semibold">
-            <span>{t('moneyToGive')}</span>
-            <ArrowUpRight className="w-4 h-4" />
+        <div className="rounded-2xl bg-rose-600 text-white p-3 sm:p-4 shadow-sm">
+          <div className="flex items-center justify-between text-rose-100 text-[10px] sm:text-xs font-semibold gap-1">
+            <span className="truncate">{t('moneyToGive')}</span>
+            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
           </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight">
+          <div className="mt-1.5 text-lg sm:text-2xl font-bold tracking-tight">
             {formatINR(summary.totalToPay)}
           </div>
-          <div className="mt-1 text-xs text-rose-100">
+          <div className="mt-0.5 text-[11px] sm:text-xs text-rose-100">
             {t('toPeople')} {summary.payablePartiesCount}{' '}
             {summary.payablePartiesCount === 1 ? t('person') : t('people')}
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
-            <span>{t('netBalance')}</span>
-            <IndianRupee className="w-4 h-4 text-slate-400" />
+        <div className="rounded-2xl bg-white border border-slate-200 p-3 sm:p-4 shadow-xs">
+          <div className="flex items-center justify-between text-slate-500 text-[10px] sm:text-xs font-semibold gap-1">
+            <span className="truncate">{t('netBalance')}</span>
+            <IndianRupee className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" />
           </div>
           <div
-            className={`mt-2 text-2xl font-bold tracking-tight ${
+            className={`mt-1.5 text-lg sm:text-2xl font-bold tracking-tight ${
               summary.netPosition >= 0 ? 'text-emerald-700' : 'text-rose-700'
             }`}
           >
             {summary.netPosition >= 0 ? '+' : '-'}
             {formatINR(Math.abs(summary.netPosition))}
           </div>
-          <div className="mt-1 text-xs text-slate-500">
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-500">
             {summary.netPosition >= 0 ? t('netReceivable') : t('netPayable')}
           </div>
         </div>
@@ -117,16 +117,16 @@ export function DashboardView({
         <button
           type="button"
           onClick={() => onGoToTab('assets')}
-          className="text-left rounded-2xl bg-slate-900 text-white p-4 shadow-xs hover:bg-slate-800 transition"
+          className="text-left rounded-2xl bg-slate-900 text-white p-3 sm:p-4 shadow-xs hover:bg-slate-800 transition"
         >
-          <div className="flex items-center justify-between text-slate-300 text-xs font-semibold">
-            <span>{t('factoryAssets')}</span>
-            <Wrench className="w-4 h-4 text-amber-400" />
+          <div className="flex items-center justify-between text-slate-300 text-[10px] sm:text-xs font-semibold gap-1">
+            <span className="truncate">{t('factoryAssets')}</span>
+            <Wrench className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 shrink-0" />
           </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight">
+          <div className="mt-1.5 text-lg sm:text-2xl font-bold tracking-tight">
             {formatINR(summary.totalAssetValue)}
           </div>
-          <div className="mt-1 text-xs text-slate-300">
+          <div className="mt-0.5 text-[11px] sm:text-xs text-slate-300">
             {summary.activeAssetsCount} {t('running')} ·{' '}
             {summary.maintenanceAssetsCount} {t('inRepair')}
           </div>
